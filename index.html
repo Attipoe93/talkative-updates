@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email confirmed - Talkative</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1a1a1a; --accent: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121212; --fg: #f2f2f2; --accent: #7fb6ff; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 1.25rem/1.6 system-ui, sans-serif; }
+  main { max-width: 36rem; margin: 0 auto; padding: 2rem 1rem; }
+  h1 { font-size: 1.8rem; color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="done">Your email is confirmed</h1>
+  <p>Thank you. Your Talkative account is ready.</p>
+  <p>Go back to Talkative and sign in with your email and password: open Talkative's settings, then Account, then Sign in.</p>
+  <p>You can close this page now.</p>
+</main>
+<script>
+  // A link that failed (an old or used link) says so instead.
+  var h = location.hash + location.search;
+  if (/error/.test(h)) {
+    document.title = "Link not valid - Talkative";
+    document.getElementById("done").textContent = "This link is no longer valid";
+    document.querySelectorAll("p")[0].textContent = "The link was used already, or it is too old. If you already confirmed your email, just sign in. If not, try signing in: Talkative will tell you what to do.";
+  }
+</script>
+</body>
+</html>
